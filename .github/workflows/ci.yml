@@ -21,11 +21,23 @@ jobs:
       with:
         python-version: '3.x'
 
+    - name: Build (Debug 64-bit, no NaN tagging)
+      run: make -C projects/make config=debug_64bit-no-nan-tagging
+
+    - name: Run tests (Debug, no NaN tagging)
+      run: python3 util/test.py --suffix=_d
+
     - name: Build (Debug 64-bit)
       run: make -C projects/make config=debug_64bit
 
     - name: Run tests (Debug)
       run: python3 util/test.py --suffix=_d
+
+    - name: Build (Release 64-bit, no NaN tagging)
+      run: make -C projects/make config=release_64bit-no-nan-tagging
+
+    - name: Run tests (Release, no NaN tagging)
+      run: python3 util/test.py
 
     - name: Build (Release 64-bit)
       run: make -C projects/make config=release_64bit
@@ -54,11 +66,23 @@ jobs:
       with:
         python-version: '3.x'
 
+    - name: Build (Debug 64-bit, no NaN tagging)
+      run: make -C projects/make.mac config=debug_64bit-no-nan-tagging
+
+    - name: Run tests (Debug, no NaN tagging)
+      run: python3 util/test.py --suffix=_d
+
     - name: Build (Debug 64-bit)
       run: make -C projects/make.mac config=debug_64bit
 
     - name: Run tests (Debug)
       run: python3 util/test.py --suffix=_d
+
+    - name: Build (Release 64-bit, no NaN tagging)
+      run: make -C projects/make.mac config=release_64bit-no-nan-tagging
+
+    - name: Run tests (Release, no NaN tagging)
+      run: python3 util/test.py
 
     - name: Build (Release 64-bit)
       run: make -C projects/make.mac config=release_64bit
